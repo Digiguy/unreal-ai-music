@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HOW UNREAL IS THE REAL IMPACT OF AI ON MUSIC REALLY // 82-Source Dossier</title>
+  <meta name="description" content="The State of AI on the Music Industry — The Changing Sonic State of Music. 82-Source Investigative Dossier: Teaser Audio, Slide Deck, Long-Form Podcast & Video Explainer." />
+  <meta name="theme-color" content="#050507" />
+
+  <!-- Open Graph / Bluesky / Social Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://digiguy.github.io/unreal-ai-music/" />
+  <meta property="og:site_name" content="SONIC_DRIFT // Thinkronicity" />
+  <meta property="og:title" content="HOW UNREAL IS THE REAL IMPACT OF AI ON MUSIC REALLY" />
+  <meta property="og:description" content="The State of AI on the Music Industry — The Changing Sonic State of Music. 82-Source Investigative Dossier: Teaser Audio, Visual Slide Deck, Long-Form Podcast & Video Explainer." />
+  <meta property="og:image" content="https://digiguy.github.io/unreal-ai-music/assets/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="How Unreal is the Real Impact of AI on Music Really — Cyber-Noir Anime 82-Source Investigative Dossier" />
+
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HOW UNREAL IS THE REAL IMPACT OF AI ON MUSIC REALLY" />
+  <meta name="twitter:description" content="The Changing Sonic State of Music — 82-Source Investigative Dossier: Audio, Slides & Video." />
+  <meta name="twitter:image" content="https://digiguy.github.io/unreal-ai-music/assets/og-card.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Wild Anime & Tactical HUD Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Glitch&family=Sedgwick+Ave+Display&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #050507;
+      --charcoal: #111218;
+      --crimson: #ff003c;
+      --cyan: #00f0ff;
+      --parchment: #f0ebe1;
+      --dim-ink: rgba(240, 235, 225, 0.68);
+      --hud-border: rgba(0, 240, 255, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--obsidian);
+      color: var(--parchment);
+      font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--obsidian);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* CRT Scanlines + 16mm Tape Grit Overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0px,
+          rgba(0, 0, 0, 0) 2px,
+          rgba(0, 0, 0, 0.22) 3px,
+          rgba(0, 0, 0, 0.22) 4px
+        ),
+        radial-gradient(circle at 50% 45%, transparent 52%, rgba(5, 5, 7, 0.72) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 89;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.45s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, 1.5%); }
+      50% { transform: translate(1.5%, -2%); }
+      75% { transform: translate(-1%, -1%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Top Tactical HUD Bar (Zero Config UI) */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: linear-gradient(to bottom, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.65) 75%, transparent 100%);
+      border-bottom: 1px solid rgba(255, 0, 60, 0.22);
+      backdrop-filter: blur(4px);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--parchment);
+      font-weight: 700;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: recPulse 1.15s ease-in-out infinite;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.28; transform: scale(0.8); }
+    }
+
+    .hud-telemetry {
+      color: var(--cyan);
+      opacity: 0.9;
+    }
+
+    .hud-bsky-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--parchment);
+      text-decoration: none;
+      padding: 0.28rem 0.6rem;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(17, 18, 24, 0.75);
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hud-bsky-badge:hover, .hud-bsky-badge:focus-visible {
+      border-color: var(--crimson);
+      color: var(--cyan);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(255, 0, 60, 0.35);
+      outline: none;
+    }
+
+    .hud-bsky-badge svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--cyan);
+    }
+
+    @media (max-width: 600px) {
+      .hud-bar {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.63rem;
+      }
+      .hud-zdepth {
+        display: none;
+      }
+    }
+
+    /* Main Content Stage */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Compacted Hero so Portal 01 rises immediately */
+    .hero {
+      min-height: 64svh;
+      padding: 5.2rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        min-height: 78svh;
+        padding: 6.5rem 0 2.5rem;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      padding-left: 0.7rem;
+      border-left: 3px solid var(--crimson);
+    }
+
+    .hero-title {
+      font-family: 'Rubik Glitch', 'Permanent Marker', cursive;
+      font-size: clamp(2.15rem, 6.8vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+      color: var(--parchment);
+      text-transform: uppercase;
+      position: relative;
+      text-shadow:
+        -3px 0 0 rgba(0, 240, 255, 0.85),
+        3px 0 0 rgba(255, 0, 60, 0.9),
+        0 10px 28px rgba(0, 0, 0, 0.85);
+      margin-bottom: 1.15rem;
+      max-width: 18ch;
+    }
+
+    .hero-title::after {
+      content: "";
+      display: block;
+      width: clamp(160px, 42vw, 380px);
+      height: 6px;
+      margin-top: 0.85rem;
+      background: linear-gradient(90deg, var(--crimson) 0%, #ff4d79 55%, transparent 100%);
+      clip-path: polygon(0 30%, 94% 0, 100% 70%, 6% 100%);
+      box-shadow: 0 0 18px rgba(255, 0, 60, 0.75);
+    }
+
+    .hero-subtitle {
+      font-family: 'Sedgwick Ave Display', 'Permanent Marker', cursive;
+      font-size: clamp(1.1rem, 2.7vw, 1.75rem);
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.35), 2px 2px 0 #050507;
+      margin-bottom: 0.85rem;
+      max-width: 44ch;
+    }
+
+    .hero-meta {
+      font-size: clamp(0.72rem, 1.8vw, 0.88rem);
+      color: var(--dim-ink);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-top: 1px dashed rgba(0, 240, 255, 0.3);
+      border-bottom: 1px dashed rgba(255, 0, 60, 0.35);
+      padding: 0.5rem 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.74rem;
+      color: var(--parchment);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .scroll-cue-arrow {
+      display: inline-block;
+      color: var(--crimson);
+      font-size: 1.1rem;
+      animation: cueBob 1.3s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Tightened 3D Parallax Portal Stack */
+    .portal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 0.5rem 0 2.5rem;
+      perspective: 1100px;
+      perspective-origin: 50% 50%;
+    }
+
+    @media (min-width: 768px) {
+      .portal-stack {
+        gap: 2.5rem;
+        padding: 1rem 0 3.5rem;
+      }
+    }
+
+    .portal-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .portal-stage:nth-child(odd) {
+      justify-content: flex-start;
+    }
+
+    .portal-stage:nth-child(even) {
+      justify-content: flex-end;
+    }
+
+    /* Direct Clickable 3D Hovering Graphic Portal (No Boxy Chrome) */
+    .portal-link {
+      position: relative;
+      display: block;
+      width: min(100%, 760px);
+      text-decoration: none;
+      color: inherit;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .portal-link:hover,
+    .portal-link:focus-visible {
+      transform: translate3d(0, -6px, 28px) scale(1.018);
+      filter: drop-shadow(-3px 0 0 rgba(0, 240, 255, 0.65)) drop-shadow(3px 0 0 rgba(255, 0, 60, 0.78));
+    }
+
+    .portal-link:active {
+      transform: translate3d(0, -2px, 12px) scale(0.995);
+    }
+
+    .portal-art-wrap {
+      position: relative;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .portal-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Katana-Slash Diagonal Glint Sweep on Hover */
+    .katana-glint {
+      position: absolute;
+      inset: -6% -4%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .katana-glint::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -130%;
+      width: 55%;
+      height: 190%;
+      background: linear-gradient(
+        112deg,
+        transparent 0%,
+        rgba(255, 0, 60, 0.12) 38%,
+        rgba(240, 235, 225, 0.78) 49%,
+        rgba(0, 240, 255, 0.55) 54%,
+        transparent 68%
+      );
+      transform: skewX(-24deg);
+      opacity: 0;
+    }
+
+    .portal-link:hover .katana-glint::before,
+    .portal-link:focus-visible .katana-glint::before {
+      animation: katanaSlash 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes katanaSlash {
+      0% { left: -120%; opacity: 0; }
+      18% { opacity: 1; }
+      100% { left: 150%; opacity: 0; }
+    }
+
+    /* Floating 3D Depth Overlay Tag on each graphic */
+    .portal-depth-tag {
+      position: absolute;
+      bottom: 8%;
+      right: 4%;
+      z-index: 8;
+      padding: 0.32rem 0.72rem;
+      background: rgba(5, 5, 7, 0.88);
+      border-left: 3px solid var(--crimson);
+      border-right: 1px solid var(--cyan);
+      font-size: clamp(0.66rem, 1.8vw, 0.8rem);
+      color: var(--cyan);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: translateZ(34px);
+      pointer-events: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .portal-link:hover .portal-depth-tag,
+    .portal-link:focus-visible .portal-depth-tag {
+      background: var(--crimson);
+      color: var(--parchment);
+      border-left-color: var(--parchment);
+    }
+
+    /* Stylistic Matching Cyber-Noir Footer */
+    .cyber-footer {
+      position: relative;
+      z-index: 10;
+      margin-top: 2rem;
+      padding: 0 1rem 3.2rem;
+      text-align: center;
+    }
+
+    .footer-slash-divider {
+      width: min(100%, 960px);
+      height: 26px;
+      margin: 0 auto 1.6rem;
+      display: block;
+    }
+
+    .footer-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .footer-socials {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--parchment);
+      text-decoration: none;
+      font-size: clamp(0.86rem, 2.4vw, 1rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      position: relative;
+      transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-social-link svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      transition: fill 0.2s ease;
+    }
+
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      color: var(--cyan);
+      text-shadow: -2px 0 0 rgba(0, 240, 255, 0.65), 2px 0 0 rgba(255, 0, 60, 0.85);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .footer-social-link:hover svg,
+    .footer-social-link:focus-visible svg {
+      fill: var(--crimson);
+    }
+
+    .footer-sep {
+      color: var(--crimson);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(255, 0, 60, 0.65);
+    }
+
+    .footer-colophon {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: rgba(240, 235, 225, 0.48);
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grain-overlay, .rec-dot, .scroll-cue-arrow {
+        animation: none !important;
+      }
+      .portal-stage {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden Shared SVG Filters & Organic Sumi-e Ink Masks -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Organic jagged ink-bleed displacement for undefined edges -->
+      <filter id="ink-bleed" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.036" numOctaves="4" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="ink-bleed-soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="3" seed="27" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="glow-crimson" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <linearGradient id="grad-crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff003c"/>
+        <stop offset="55%" stop-color="#b8002b"/>
+        <stop offset="100%" stop-color="#2b000d"/>
+      </linearGradient>
+
+      <linearGradient id="grad-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00f0ff"/>
+        <stop offset="100%" stop-color="#005577"/>
+      </linearGradient>
+
+      <linearGradient id="grad-cd" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00f0ff"/>
+        <stop offset="28%" stop-color="#b84dff"/>
+        <stop offset="52%" stop-color="#ff0055"/>
+        <stop offset="76%" stop-color="#ffe66d"/>
+        <stop offset="100%" stop-color="#00ffaa"/>
+      </linearGradient>
+
+      <linearGradient id="grad-void" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#15161f"/>
+        <stop offset="60%" stop-color="#0a0a0f"/>
+        <stop offset="100%" stop-color="#050507"/>
+      </linearGradient>
+
+      <!-- Torn organic ink mask for embedded Bluesky OG preview image -->
+      <mask id="og-torn-mask">
+        <rect x="0" y="0" width="800" height="360" fill="black"/>
+        <path d="M 380,44 L 748,36 L 764,254 L 368,266 Z" fill="white" filter="url(#ink-bleed)"/>
+      </mask>
+    </defs>
+  </svg>
+
+  <!-- Live Cybernetic Canvas & Atmospheric Overlays -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed Tactical Top HUD -->
+  <header class="hud-bar" role="banner">
+    <div class="hud-left">
+      <span class="rec-badge"><span class="rec-dot"></span>REC // SONIC_DRIFT</span>
+      <span class="hud-telemetry" id="hud-timecode">00:00:00:00</span>
+      <span class="hud-telemetry hud-zdepth" id="hud-zdepth">Z-DEPTH: 0000PX</span>
+    </div>
+    <div class="hud-right">
+      <a class="hud-bsky-badge" href="https://bsky.app/profile/Thinkronicity.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Follow Thinkronicity on Bluesky">
+        <svg viewBox="0 0 600 530" aria-hidden="true"><path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/></svg>
+        <span>Thinkronicity</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Title Sequence -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-kicker">DOSSIER_2026 // 82 VERIFIED SOURCES</div>
+      <h1 class="hero-title">HOW UNREAL IS THE REAL IMPACT OF AI ON MUSIC REALLY</h1>
+      <p class="hero-subtitle">The State of AI on the Music Industry — The Changing Sonic State of Music</p>
+      <p class="hero-meta">TEASER AUDIO // SLIDE DECK // 82-SOURCE PODCAST // VIDEO EXPLAINER // ARCHIVE</p>
+      <div class="scroll-cue">
+        <span class="scroll-cue-arrow">▼</span>
+        <span>SCROLL TO BREACH LAYERED PORTALS</span>
+      </div>
+    </section>
+
+    <!-- 6 Direct Clickable 3D Parallax Portals -->
+    <section class="portal-stack" aria-label="Media Portals">
+
+      <!-- PORTAL 01: TEASER AUDIO PODCAST -->
+      <!-- Optional local swap: replace href with "./assets/teaser-audio.mp3" -->
+      <div class="portal-stage" data-portal-index="0">
+        <a id="portal-01-teaser" class="portal-link" href="https://notebooklm.link.google/FzYxd2Clc3Yt" target="_blank" rel="noopener noreferrer" aria-label="01 Teaser Audio Podcast">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Teaser Audio Podcast Graphic">
+              <!-- Organic torn ink backdrop -->
+              <g filter="url(#ink-bleed)">
+                <path d="M 38,52 L 732,24 L 774,166 L 728,318 L 62,332 L 18,195 Z" fill="url(#grad-void)" opacity="0.94"/>
+                <path d="M 10,270 L 780,46 L 792,84 L 24,306 Z" fill="url(#grad-crimson)" opacity="0.88"/>
+              </g>
+              <!-- Cyber-cyan wireframe waveform -->
+              <g stroke="#00f0ff" fill="none" opacity="0.85" filter="url(#glow-cyan)">
+                <polyline points="55,180 110,180 135,112 162,244 190,82 218,266 245,134 275,214 302,158 332,188 380,180 430,180 456,120 482,238 510,94 538,252 566,144 596,204 640,180 735,180" stroke-width="2.6"/>
+                <line x1="55" y1="180" x2="735" y2="180" stroke-width="1" stroke-dasharray="6 6" opacity="0.45"/>
+              </g>
+              <!-- Aeon Flux angular headset silhouette & audio ring -->
+              <g transform="translate(565, 168)">
+                <circle cx="0" cy="0" r="82" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="14 6" opacity="0.7"/>
+                <path d="M -54,18 C -56,-44 -28,-74 0,-74 C 28,-74 56,-44 54,18" fill="none" stroke="#f0ebe1" stroke-width="7" stroke-linecap="square"/>
+                <polygon points="-64,-6 -40,-14 -36,44 -60,38" fill="#ff003c"/>
+                <polygon points="64,-6 40,-14 36,44 60,38" fill="#ff003c"/>
+                <polygon points="-14,-22 28,0 -14,22" fill="#f0ebe1"/>
+              </g>
+              <!-- Ink splatters -->
+              <g fill="#ff003c" opacity="0.9">
+                <circle cx="480" cy="72" r="6"/><circle cx="498" cy="60" r="3"/><circle cx="144" cy="285" r="5"/><circle cx="696" cy="242" r="7"/>
+              </g>
+              <!-- HUD Telemetry & Wild Anime Title -->
+              <text x="58" y="84" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">01 // SIGNAL_PRIMER :: AUDIO_TEASER</text>
+              <text x="56" y="152" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="52" letter-spacing="2">TEASER AUDIO</text>
+              <text x="59" y="198" fill="#ff003c" font-family="'Sedgwick Ave Display', cursive" font-size="32" letter-spacing="2">PODCAST // FIRST STRIKE</text>
+              <text x="58" y="244" fill="#f0ebe1" opacity="0.78" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="1">SHORT-FORM HOOK INTO THE SYNTHETIC STREAMING SHOCK</text>
+              <!-- Corner Reticles -->
+              <path d="M 42,64 V 44 H 66 M 748,290 V 310 H 724" stroke="#00f0ff" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="portal-depth-tag">LAUNCH AUDIO ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PORTAL 02: VISUAL SLIDE DECK DOSSIER -->
+      <!-- Optional local swap: replace href with "./assets/slide-deck-dossier.pdf" -->
+      <div class="portal-stage" data-portal-index="1">
+        <a id="portal-02-slides" class="portal-link" href="https://notebooklm.link.google/FzYxd2Clc3Yt" target="_blank" rel="noopener noreferrer" aria-label="02 Visual Slide Deck Dossier">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visual Slide Deck Dossier Graphic">
+              <g filter="url(#ink-bleed)">
+                <path d="M 28,36 L 758,52 L 776,288 L 692,334 L 46,310 L 18,142 Z" fill="url(#grad-void)" opacity="0.95"/>
+                <path d="M 442,18 L 764,34 L 742,118 L 418,74 Z" fill="url(#grad-crimson)" opacity="0.76"/>
+              </g>
+              <!-- Shattering Pro-Rata Pie Chart & Holographic Dossier Plates -->
+              <g transform="translate(570, 178)">
+                <polygon points="-98,-88 78,-98 94,68 -86,82" fill="#0d0e15" stroke="#00f0ff" stroke-width="1.6" opacity="0.9"/>
+                <polygon points="-82,-74 96,-84 110,82 -68,94" fill="none" stroke="#ff003c" stroke-width="1.4" stroke-dasharray="8 5"/>
+                <!-- Shattered pie chart slices -->
+                <path d="M 0,0 L 0,-56 A 56,56 0 1,1 -48,28 Z" fill="#00f0ff" opacity="0.28" stroke="#00f0ff" stroke-width="2"/>
+                <path d="M -10,-6 L -58,22 A 56,56 0 0,1 -10,-62 Z" fill="#ff003c" opacity="0.88" stroke="#f0ebe1" stroke-width="1.5"/>
+                <line x1="-70" y1="54" x2="78" y2="-62" stroke="#f0ebe1" stroke-width="2.5" filter="url(#glow-crimson)"/>
+                <text x="-68" y="68" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="11" letter-spacing="2">12 SLIDES // PRO-RATA</text>
+              </g>
+              <!-- Data Grid Lines -->
+              <g stroke="#00f0ff" stroke-width="0.9" opacity="0.26">
+                <line x1="50" y1="115" x2="430" y2="115"/><line x1="50" y1="265" x2="430" y2="265"/>
+              </g>
+              <text x="58" y="80" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">02 // VISUAL_DOSSIER :: 12-SLIDE DECK</text>
+              <text x="56" y="148" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="48" letter-spacing="2">SLIDE DECK</text>
+              <text x="58" y="196" fill="#00f0ff" font-family="'Sedgwick Ave Display', cursive" font-size="31" letter-spacing="2">CHARTS // LAW // PLAYBOOK</text>
+              <text x="58" y="242" fill="#f0ebe1" opacity="0.8" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="1">PRO-RATA DILUTION, LABEL DEALS &amp; ARTIST REVENUE MATRIX</text>
+              <path d="M 46,60 V 42 H 72 M 744,284 V 304 H 718" stroke="#ff003c" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="portal-depth-tag">OPEN SLIDES ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PORTAL 03: LONG FORM PODCAST (82-SOURCE EDITION) -->
+      <!-- Optional local swap: replace href with "./assets/long-form-podcast.mp3" -->
+      <div class="portal-stage" data-portal-index="2">
+        <a id="portal-03-podcast" class="portal-link" href="https://notebooklm.link.google/FzYxd2Clc3Yt" target="_blank" rel="noopener noreferrer" aria-label="03 Long Form Podcast 82-Source Edition">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long Form 82-Source Podcast Graphic">
+              <g filter="url(#ink-bleed)">
+                <path d="M 24,48 L 764,26 L 780,224 L 714,330 L 34,316 L 14,174 Z" fill="url(#grad-void)" opacity="0.96"/>
+                <path d="M 22,82 L 774,254 L 762,292 L 16,120 Z" fill="url(#grad-crimson)" opacity="0.72"/>
+              </g>
+              <!-- Studio Mixer Faders colliding with Neural Filaments -->
+              <g transform="translate(525, 76)">
+                <rect x="0" y="0" width="204" height="196" fill="#0b0c12" stroke="#00f0ff" stroke-width="1.4" opacity="0.88"/>
+                <!-- Fader tracks -->
+                <g stroke="#f0ebe1" stroke-width="2" opacity="0.45">
+                  <line x1="34" y1="22" x2="34" y2="174"/><line x1="76" y1="22" x2="76" y2="174"/>
+                  <line x1="118" y1="22" x2="118" y2="174"/><line x1="160" y1="22" x2="160" y2="174"/>
+                </g>
+                <!-- Fader caps -->
+                <rect x="22" y="48" width="24" height="14" fill="#ff003c"/>
+                <rect x="64" y="106" width="24" height="14" fill="#00f0ff"/>
+                <rect x="106" y="64" width="24" height="14" fill="#f0ebe1"/>
+                <rect x="148" y="128" width="24" height="14" fill="#ff003c"/>
+                <!-- Neural filament overlay -->
+                <path d="M 0,140 C 60,40 140,180 204,52" fill="none" stroke="#00f0ff" stroke-width="2.2" filter="url(#glow-cyan)"/>
+                <circle cx="34" cy="98" r="4" fill="#00f0ff"/><circle cx="118" cy="112" r="4" fill="#00f0ff"/><circle cx="160" cy="88" r="4" fill="#ff003c"/>
+              </g>
+              <text x="58" y="82" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">03 // FULL_BRIEFING :: 82-SOURCE EDITION</text>
+              <text x="56" y="148" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="47" letter-spacing="2">LONG FORM</text>
+              <text x="58" y="198" fill="#ff003c" font-family="'Sedgwick Ave Display', cursive" font-size="33" letter-spacing="2">PODCAST // UNFILTERED</text>
+              <text x="58" y="246" fill="#f0ebe1" opacity="0.82" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="1">STUDIO ENGINEER VS. RIGHTS ANALYST ON MONEY, LAW &amp; SURVIVAL</text>
+              <path d="M 44,62 V 44 H 68 M 748,288 V 308 H 722" stroke="#00f0ff" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="portal-depth-tag">STREAM PODCAST ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PORTAL 04: THE VIDEO EXPLAINER -->
+      <!-- Optional local swap: replace href with "./assets/video-explainer.mp4" -->
+      <div class="portal-stage" data-portal-index="3">
+        <a id="portal-04-video" class="portal-link" href="https://notebooklm.link.google/FzYxd2Clc3Yt" target="_blank" rel="noopener noreferrer" aria-label="04 The Video Explainer">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Video Explainer Graphic">
+              <g filter="url(#ink-bleed)">
+                <path d="M 32,34 L 748,46 L 778,194 L 730,324 L 44,322 L 18,162 Z" fill="url(#grad-void)" opacity="0.96"/>
+              </g>
+              <!-- Iridescent Compact Disc Prism sliced diagonally by crimson katana slash -->
+              <g transform="translate(592, 174)">
+                <circle cx="0" cy="0" r="96" fill="url(#grad-cd)" opacity="0.88"/>
+                <circle cx="0" cy="0" r="96" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="12 5"/>
+                <circle cx="0" cy="0" r="28" fill="#050507" stroke="#f0ebe1" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="10" fill="#ff003c"/>
+                <!-- Diagonal crimson katana slash -->
+                <path d="M -112,96 L 106,-108 L 122,-90 L -94,114 Z" fill="#050507"/>
+                <path d="M -108,90 L 102,-102 L 112,-92 L -98,100 Z" fill="#ff003c" filter="url(#glow-crimson)"/>
+                <!-- Stark Play Sigil -->
+                <polygon points="-8,-14 18,0 -8,14" fill="#f0ebe1"/>
+              </g>
+              <!-- 16mm Sprocket Ticks -->
+              <g fill="#00f0ff" opacity="0.45">
+                <rect x="44" y="286" width="16" height="8"/><rect x="74" y="286" width="16" height="8"/>
+                <rect x="104" y="286" width="16" height="8"/><rect x="134" y="286" width="16" height="8"/>
+                <rect x="164" y="286" width="16" height="8"/><rect x="194" y="286" width="16" height="8"/>
+              </g>
+              <text x="58" y="84" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">04 // VISUAL_TRANSMISSION :: VIDEO_EXPLAINER</text>
+              <text x="56" y="152" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="52" letter-spacing="2">THE VIDEO</text>
+              <text x="58" y="200" fill="#00f0ff" font-family="'Sedgwick Ave Display', cursive" font-size="31" letter-spacing="2">ANALOG CRAFT VS. THE FLOOD</text>
+              <text x="58" y="246" fill="#f0ebe1" opacity="0.82" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="1">CYBER-NOIR VISUAL BRIEFING ON THE CHANGING SONIC STATE</text>
+              <path d="M 44,64 V 44 H 70 M 748,284 V 304 H 722" stroke="#ff003c" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="portal-depth-tag">WATCH VIDEO ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PORTAL 05: FULL NOTEBOOK ARCHIVE -->
+      <div class="portal-stage" data-portal-index="4">
+        <a id="portal-05-notebook" class="portal-link" href="https://notebooklm.link.google/FzYxd2Clc3Yt" target="_blank" rel="noopener noreferrer" aria-label="05 Full Notebook Archive">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full 82-Source Notebook Archive Graphic">
+              <g filter="url(#ink-bleed)">
+                <path d="M 28,38 L 762,32 L 776,274 L 708,312 L 38,304 L 18,144 Z" fill="url(#grad-void)" opacity="0.95"/>
+                <path d="M 44,264 L 748,252 L 732,272 L 56,282 Z" fill="url(#grad-crimson)" opacity="0.82"/>
+              </g>
+              <!-- Ghost in the Shell Cyber-Vault Citation Lattice -->
+              <g transform="translate(590, 152)" stroke="#00f0ff" fill="none">
+                <polygon points="0,-78 76,-34 76,34 0,78 -76,34 -76,-34" stroke-width="1.8" opacity="0.85"/>
+                <polygon points="0,-52 50,-22 50,22 0,52 -50,22 -50,-22" stroke="#ff003c" stroke-width="1.6"/>
+                <line x1="-76" y1="-34" x2="76" y2="34" stroke-width="1" opacity="0.5"/>
+                <line x1="76" y1="-34" x2="-76" y2="34" stroke-width="1" opacity="0.5"/>
+                <circle cx="0" cy="0" r="16" fill="#050507" stroke="#f0ebe1" stroke-width="2"/>
+                <text x="0" y="5" text-anchor="middle" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="13" font-weight="bold">82</text>
+              </g>
+              <text x="58" y="82" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">05 // PRIMARY_VAULT :: LIVE NOTEBOOK</text>
+              <text x="56" y="148" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="46" letter-spacing="2">FULL ARCHIVE</text>
+              <text x="58" y="196" fill="#ff003c" font-family="'Sedgwick Ave Display', cursive" font-size="29" letter-spacing="2">QUERY ALL 82 SOURCES DIRECTLY</text>
+              <text x="58" y="236" fill="#f0ebe1" opacity="0.8" font-family="'Share Tech Mono', monospace" font-size="13.5" letter-spacing="1">GOLDMAN SACHS // CISAC // MIT MEDIA LAB // ARXIV // UK PARLIAMENT</text>
+            </svg>
+            <span class="portal-depth-tag">ENTER VAULT ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PORTAL 06: BLUESKY DISPATCH (1-CLICK SHARE WITH ATTACHED OG CARD PREVIEW) -->
+      <div class="portal-stage" data-portal-index="5">
+        <a id="portal-06-bluesky-share" class="portal-link" href="https://bsky.app/intent/compose?text=How%20Unreal%20is%20the%20Real%20Impact%20of%20AI%20on%20Music%20Really%20%E2%80%94%2082-Source%20Investigative%20Dossier%20%28Audio%2C%20Slides%20%26%20Video%29%20via%20%40Thinkronicity.bsky.social%20https%3A%2F%2Fdigiguy.github.io%2Funreal-ai-music%2F" target="_blank" rel="noopener noreferrer" aria-label="06 Share on Bluesky">
+          <div class="portal-art-wrap">
+            <div class="katana-glint"></div>
+            <svg class="portal-svg" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bluesky Dispatch 1-Click Share Graphic">
+              <g filter="url(#ink-bleed)">
+                <path d="M 24,42 L 768,26 L 784,284 L 722,314 L 36,304 L 16,162 Z" fill="url(#grad-void)" opacity="0.96"/>
+                <path d="M 18,220 L 420,44 L 444,68 L 42,244 Z" fill="url(#grad-crimson)" opacity="0.62"/>
+              </g>
+              <!-- Embedded Bluesky Link Card Preview (assets/og-card.png) inside organic torn mask -->
+              <image href="assets/og-card.png" x="372" y="42" width="388" height="204" preserveAspectRatio="xMidYMid slice" mask="url(#og-torn-mask)" opacity="0.94"/>
+              <path d="M 380,44 L 748,36 L 764,250 L 368,262 Z" fill="none" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="10 5" opacity="0.85"/>
+              <text x="58" y="84" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="14" letter-spacing="3">06 // SIGNAL_RELAY :: BLUESKY</text>
+              <text x="56" y="150" fill="#f0ebe1" font-family="'Rubik Glitch', 'Permanent Marker', cursive" font-size="44" letter-spacing="2">DISPATCH</text>
+              <text x="58" y="196" fill="#00f0ff" font-family="'Sedgwick Ave Display', cursive" font-size="28" letter-spacing="2">1-CLICK BLUESKY SHARE</text>
+              <text x="58" y="240" fill="#f0ebe1" opacity="0.82" font-family="'Share Tech Mono', monospace" font-size="13.5" letter-spacing="1">BROADCAST DOSSIER WITH CUSTOM CARD</text>
+            </svg>
+            <span class="portal-depth-tag">POST TO BLUESKY ↗</span>
+          </div>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Stylistic Matching Cyber-Noir Footer with Sequential Socials -->
+  <footer class="cyber-footer" role="contentinfo">
+    <svg class="footer-slash-divider" viewBox="0 0 960 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0,14 L 310,10 L 340,22 L 620,6 L 650,18 L 960,12" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.7"/>
+      <path d="M 140,18 L 480,4 L 820,18 L 800,22 L 480,10 L 160,22 Z" fill="#ff003c" opacity="0.9"/>
+    </svg>
+
+    <div class="footer-kicker">// SIGNAL_CHANNELS :: FOLLOW</div>
+
+    <nav class="footer-socials" aria-label="Social Links">
+      <a class="footer-social-link" href="https://bsky.app/profile/Thinkronicity.bsky.social" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 600 530" aria-hidden="true"><path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/></svg>
+        <span>Thinkronicity</span>
+      </a>
+      <span class="footer-sep" aria-hidden="true">//</span>
+      <a class="footer-social-link" href="https://m.youtube.com/@the360five?si=NjZUhu6vfD7pBgn5" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13C4.5 20.5 12 20.5 12 20.5s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg>
+        <span>YouTube</span>
+      </a>
+      <span class="footer-sep" aria-hidden="true">//</span>
+      <a class="footer-social-link" href="https://x.com/the360five?s=11" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>X</span>
+      </a>
+    </nav>
+
+    <div class="footer-colophon">EOF // SONIC_DRIFT // 82-SOURCE ARCHIVE // THINKRONICITY</div>
+  </footer>
+
+  <script>
+    (() => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Live HUD Timecode & Scroll Z-Depth Telemetry
+      const timecodeEl = document.getElementById('hud-timecode');
+      const zdepthEl = document.getElementById('hud-zdepth');
+      const startTime = performance.now();
+
+      function updateTimecode(now) {
+        const elapsed = Math.floor(now - startTime);
+        const hrs = String(Math.floor(elapsed / 3600000) % 24).padStart(2, '0');
+        const mins = String(Math.floor(elapsed / 60000) % 60).padStart(2, '0');
+        const secs = String(Math.floor(elapsed / 1000) % 60).padStart(2, '0');
+        const frames = String(Math.floor((elapsed % 1000) / 41.66) % 24).padStart(2, '0');
+        if (timecodeEl) timecodeEl.textContent = `${hrs}:${mins}:${secs}:${frames}`;
+      }
+
+      // 2. Cyber-Noir Animated Background Canvas (Wireframe Grid + Oscilloscope + Ink Embers)
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const embers = [];
+
+      function resizeCanvas() {
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      for (let i = 0; i < 42; i++) {
+        embers.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.00025,
+          vy: -0.00018 - Math.random() * 0.00045,
+          crimson: Math.random() > 0.35
+        });
+      }
+
+      function drawBackground(now, scrollY) {
+        ctx.fillStyle = '#050507';
+        ctx.fillRect(0, 0, cw, ch);
+
+        const t = now * 0.001;
+        const gridShift = (scrollY * 0.14) % 48;
+
+        // Warped Ghost in the Shell cyber-cyan grid
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.09)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = -48; x < cw + 48; x += 56) {
+          ctx.moveTo(x, 0);
+          ctx.quadraticCurveTo(x + Math.sin(t * 0.7 + x * 0.01) * 26, ch * 0.5, x - 36, ch);
+        }
+        for (let y = -48 + gridShift; y < ch + 48; y += 48) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(cw, y + Math.cos(t * 0.5 + y * 0.012) * 14);
+        }
+        ctx.stroke();
+
+        // Diagonal Afro Samurai crimson energy slash
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 0, 60, 0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        const slashOffset = ((scrollY * 0.22) % (ch + 320)) - 160;
+        ctx.moveTo(cw + 80, slashOffset - 180);
+        ctx.lineTo(-80, slashOffset + 260);
+        ctx.stroke();
+        ctx.restore();
+
+        // Live Oscilloscope Waveform across mid-field
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        const midY = ch * 0.52;
+        for (let x = 0; x <= cw; x += 10) {
+          const wave = Math.sin(x * 0.018 + t * 2.4) * 18 + Math.sin(x * 0.055 - t * 3.8) * 7;
+          const env = Math.sin((x / cw) * Math.PI);
+          const y = midY + wave * env;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Floating sumi-e ink & crimson embers
+        for (const e of embers) {
+          if (!prefersReduced) {
+            e.x += e.vx;
+            e.y += e.vy;
+            if (e.y < -0.05) { e.y = 1.05; e.x = Math.random(); }
+            if (e.x < -0.05) e.x = 1.05;
+            if (e.x > 1.05) e.x = -0.05;
+          }
+          ctx.fillStyle = e.crimson ? 'rgba(255, 0, 60, 0.55)' : 'rgba(0, 240, 255, 0.45)';
+          ctx.beginPath();
+          ctx.arc(e.x * cw, e.y * ch, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Tightened 3D Scroll Parallax for Portal Depth
+      const portals = Array.from(document.querySelectorAll('.portal-stage'));
+      let pointerX = 0, pointerY = 0;
+
+      window.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType !== 'mouse') return;
+        pointerX = (ev.clientX / window.innerWidth - 0.5) * 2;
+        pointerY = (ev.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      function updatePortals() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        if (zdepthEl) zdepthEl.textContent = `Z-DEPTH: ${String(Math.round(scrollY)).padStart(4, '0')}PX`;
+        if (prefersReduced) return;
+
+        const vh = window.innerHeight || 800;
+        const isMobile = window.innerWidth < 768;
+        const maxShift = isMobile ? 22 : 38;
+
+        for (let i = 0; i < portals.length; i++) {
+          const el = portals[i];
+          const rect = el.getBoundingClientRect();
+          const center = rect.top + rect.height * 0.5;
+          // Normalized viewport offset [-1.5 .. 1.5]
+          const norm = Math.max(-1.4, Math.min(1.4, (center - vh * 0.5) / (vh * 0.65)));
+          const ty = norm * maxShift;
+          const tz = (1 - Math.min(1, Math.abs(norm))) * (isMobile ? 26 : 44) - 18;
+          const rx = -norm * (isMobile ? 4.5 : 7.5) + (isMobile ? 0 : -pointerY * 2.2);
+          const ry = (i % 2 === 0 ? 1 : -1) * norm * (isMobile ? 2.5 : 4.2) + (isMobile ? 0 : pointerX * 2.8);
+          const opacity = Math.max(0.45, 1 - Math.abs(norm) * 0.34);
+
+          el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          el.style.opacity = opacity.toFixed(3);
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+
+      function frame(now) {
+        updateTimecode(now);
+        const sy = window.scrollY || window.pageYOffset || 0;
+        drawBackground(now, sy);
+        updatePortals();
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
