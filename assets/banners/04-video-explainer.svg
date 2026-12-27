@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-label="04 The Video Explainer">
+  <defs>
+    <filter id="ink-bleed" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.036" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow-crimson" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="grad-cd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="28%" stop-color="#b84dff"/>
+      <stop offset="52%" stop-color="#ff0055"/>
+      <stop offset="76%" stop-color="#ffe66d"/>
+      <stop offset="100%" stop-color="#00ffaa"/>
+    </linearGradient>
+    <linearGradient id="grad-void" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15161f"/>
+      <stop offset="60%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="350" rx="8" fill="#050507"/>
+  <g stroke="#00f0ff" stroke-width="0.6" opacity="0.1">
+    <line x1="0" y1="70" x2="800" y2="70"/><line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/><line x1="0" y1="280" x2="800" y2="280"/>
+    <line x1="160" y1="0" x2="160" y2="350"/><line x1="320" y1="0" x2="320" y2="350"/>
+    <line x1="480" y1="0" x2="480" y2="350"/><line x1="640" y1="0" x2="640" y2="350"/>
+  </g>
+  <g filter="url(#ink-bleed)">
+    <path d="M 32,34 L 748,46 L 778,194 L 730,324 L 44,322 L 18,162 Z" fill="url(#grad-void)" opacity="0.96"/>
+  </g>
+  <g transform="translate(602, 166)">
+    <circle cx="0" cy="0" r="88" fill="url(#grad-cd)" opacity="0.88"/>
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="12 5"/>
+    <circle cx="0" cy="0" r="26" fill="#050507" stroke="#f0ebe1" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="9" fill="#ff003c"/>
+    <path d="M -104,88 L 98,-100 L 112,-84 L -88,104 Z" fill="#050507"/>
+    <path d="M -100,82 L 94,-94 L 104,-84 L -90,92 Z" fill="#ff003c" filter="url(#glow-crimson)"/>
+    <polygon points="-7,-13 17,0 -7,13" fill="#f0ebe1"/>
+  </g>
+  <g fill="#00f0ff" opacity="0.45">
+    <rect x="44" y="286" width="16" height="8"/><rect x="74" y="286" width="16" height="8"/>
+    <rect x="104" y="286" width="16" height="8"/><rect x="134" y="286" width="16" height="8"/>
+    <rect x="164" y="286" width="16" height="8"/><rect x="194" y="286" width="16" height="8"/>
+  </g>
+  <text x="58" y="84" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2.5">04 // VISUAL_TRANSMISSION :: VIDEO_EXPLAINER</text>
+  <text x="56" y="152" fill="#f0ebe1" font-family="Impact, 'Arial Black', sans-serif" font-size="50" letter-spacing="2">THE VIDEO</text>
+  <text x="58" y="198" fill="#00f0ff" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-weight="900" font-style="italic" font-size="27" letter-spacing="1.8">ANALOG CRAFT VS. THE FLOOD</text>
+  <text x="58" y="244" fill="#f0ebe1" opacity="0.86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" letter-spacing="0.8">CYBER-NOIR VISUAL BRIEFING ON THE CHANGING SONIC STATE</text>
+  <path d="M 44,64 V 44 H 70 M 748,284 V 304 H 722" stroke="#ff003c" stroke-width="2" fill="none"/>
+  <g transform="translate(556, 276)">
+    <rect x="0" y="0" width="184" height="34" fill="#050507" opacity="0.92"/>
+    <rect x="0" y="0" width="4" height="34" fill="#ff003c"/>
+    <rect x="183" y="0" width="1" height="34" fill="#00f0ff"/>
+    <text x="92" y="22" text-anchor="middle" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" letter-spacing="2">WATCH VIDEO ↗</text>
+  </g>
+</svg>

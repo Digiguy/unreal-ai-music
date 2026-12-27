@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-label="02 Visual Slide Deck Dossier">
+  <defs>
+    <filter id="ink-bleed" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.036" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow-crimson" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="grad-crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff003c"/>
+      <stop offset="55%" stop-color="#b8002b"/>
+      <stop offset="100%" stop-color="#2b000d"/>
+    </linearGradient>
+    <linearGradient id="grad-void" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15161f"/>
+      <stop offset="60%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="350" rx="8" fill="#050507"/>
+  <g stroke="#00f0ff" stroke-width="0.6" opacity="0.1">
+    <line x1="0" y1="70" x2="800" y2="70"/><line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/><line x1="0" y1="280" x2="800" y2="280"/>
+    <line x1="160" y1="0" x2="160" y2="350"/><line x1="320" y1="0" x2="320" y2="350"/>
+    <line x1="480" y1="0" x2="480" y2="350"/><line x1="640" y1="0" x2="640" y2="350"/>
+  </g>
+  <g filter="url(#ink-bleed)">
+    <path d="M 28,36 L 758,52 L 776,288 L 692,334 L 46,310 L 18,142 Z" fill="url(#grad-void)" opacity="0.96"/>
+    <path d="M 442,18 L 764,34 L 742,118 L 418,74 Z" fill="url(#grad-crimson)" opacity="0.76"/>
+  </g>
+  <g transform="translate(585, 168)">
+    <polygon points="-92,-82 74,-92 88,64 -80,76" fill="#0d0e15" stroke="#00f0ff" stroke-width="1.6" opacity="0.92"/>
+    <polygon points="-76,-68 90,-78 104,76 -62,88" fill="none" stroke="#ff003c" stroke-width="1.4" stroke-dasharray="8 5"/>
+    <path d="M 0,0 L 0,-52 A 52,52 0 1,1 -44,26 Z" fill="#00f0ff" opacity="0.28" stroke="#00f0ff" stroke-width="2"/>
+    <path d="M -9,-6 L -54,20 A 52,52 0 0,1 -9,-58 Z" fill="#ff003c" opacity="0.88" stroke="#f0ebe1" stroke-width="1.5"/>
+    <line x1="-66" y1="50" x2="72" y2="-58" stroke="#f0ebe1" stroke-width="2.5" filter="url(#glow-crimson)"/>
+    <text x="-66" y="64" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.8">12 SLIDES // PRO-RATA</text>
+  </g>
+  <g stroke="#00f0ff" stroke-width="0.9" opacity="0.26">
+    <line x1="50" y1="115" x2="450" y2="115"/><line x1="50" y1="262" x2="450" y2="262"/>
+  </g>
+  <text x="58" y="80" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2.5">02 // VISUAL_DOSSIER :: 12-SLIDE DECK</text>
+  <text x="56" y="148" fill="#f0ebe1" font-family="Impact, 'Arial Black', sans-serif" font-size="48" letter-spacing="2">SLIDE DECK</text>
+  <text x="58" y="196" fill="#00f0ff" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-weight="900" font-style="italic" font-size="28" letter-spacing="2">CHARTS // LAW // PLAYBOOK</text>
+  <text x="58" y="242" fill="#f0ebe1" opacity="0.86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" letter-spacing="0.8">PRO-RATA DILUTION, LABEL DEALS &amp; ARTIST REVENUE MATRIX</text>
+  <path d="M 46,60 V 42 H 72 M 744,284 V 304 H 718" stroke="#ff003c" stroke-width="2" fill="none"/>
+  <g transform="translate(556, 276)">
+    <rect x="0" y="0" width="184" height="34" fill="#050507" opacity="0.92"/>
+    <rect x="0" y="0" width="4" height="34" fill="#ff003c"/>
+    <rect x="183" y="0" width="1" height="34" fill="#00f0ff"/>
+    <text x="92" y="22" text-anchor="middle" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" letter-spacing="2">OPEN SLIDES ↗</text>
+  </g>
+</svg>
